@@ -11,17 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('products', function (Blueprint $table) {
-            $table->id('id_product');
-            $table->string('name_product');
-            $table->integer('stock_product');
-            $table->integer('price_product');
-            $table->text('desc_product')->nullable();
-            $table->unsignedBigInteger('id_category');
-            $table->timestamps();
-
-            $table->foreign('id_category')->references('id_category')->on('category_product')->onDelete('cascade');
-        });
+        if (!Schema::hasTable('products')) {
+            Schema::create('products', function (Blueprint $table) {
+                $table->id('id_product');
+                $table->string('name_product', 150);
+                $table->integer('stock_product');
+                $table->integer('price_product');
+                $table->text('desc_product');
+                $table->integer('id_category');
+                $table->timestamps();
+            });
+        }
     }
 
     /**
